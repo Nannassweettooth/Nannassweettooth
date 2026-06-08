@@ -87,12 +87,20 @@ export default function HeroSection() {
       </div>
 
       {/* ── Content ───────────────────────────────────────────── */}
-      <div className="relative z-10 container mx-auto px-6 lg:px-10 pb-16 md:pb-20 pt-36">
-        <div className="max-w-3xl">
+      <div className="relative z-10 container mx-auto px-6 lg:px-10
+                      pb-20 md:pb-28 lg:pb-36
+                      pt-40 md:pt-48 lg:pt-56">
+        {/*
+          Alignment contract:
+          • Mobile  → everything centred (text-center, items-center on flex rows)
+          • Desktop → left-aligned (md:text-left, md:items-start)
+        */}
+        <div className="max-w-4xl mx-auto md:mx-0">
 
           {/* Eyebrow */}
-          <div className="flex items-center gap-3 mb-6 animate-[fadeInUp_0.6s_ease_both]">
-            <Sparkles className="w-4 h-4 text-brand-gold animate-pulse-slow" aria-hidden="true" />
+          <div className="flex items-center justify-center md:justify-start gap-3 mb-8
+                          animate-[fadeInUp_0.6s_ease_both]">
+            <Sparkles className="w-4 h-4 text-brand-gold animate-pulse-slow flex-shrink-0" aria-hidden="true" />
             <span
               className="font-script text-brand-gold text-lg tracking-wide"
               style={{ textShadow: '0 0 20px rgba(217,217,9,0.5)' }}
@@ -101,27 +109,35 @@ export default function HeroSection() {
             </span>
           </div>
 
-          {/* Main headline — Bebas Neue display */}
+          {/* Main headline — larger, each line given its own breathing room */}
           <h1
-            className="font-display text-hero text-white leading-[0.88] mb-6
+            className="font-display text-center md:text-left text-white mb-0
                        animate-[fadeInUp_0.7s_0.1s_ease_both] opacity-0"
-            style={{ animationFillMode: 'forwards' }}
+            style={{
+              fontSize:          'clamp(5rem, 14vw, 13rem)',
+              lineHeight:        '1.04',
+              letterSpacing:     '-0.01em',
+              animationFillMode: 'forwards',
+            }}
           >
-            THE SWEETEST
-            <br />
-            <span className="text-gold-shimmer" aria-label="thing you ever tasted">
+            <span className="block mb-1">THE SWEETEST</span>
+            <span className="block mb-1 text-gold-shimmer" aria-label="thing you ever">
               THING YOU
             </span>
-            <br />
-            <span className="text-brand-purple" style={{ textShadow: '0 0 40px rgba(173,48,194,0.6)' }}>
+            <span
+              className="block"
+              style={{ color: '#AD30C2', textShadow: '0 0 50px rgba(173,48,194,0.65)' }}
+            >
               EVER TASTED.
             </span>
           </h1>
 
           {/* Sub-headline */}
           <p
-            className="font-body text-brand-lavender text-lg md:text-xl leading-relaxed max-w-xl
-                       animate-[fadeInUp_0.7s_0.25s_ease_both] opacity-0"
+            className="font-body text-brand-lavender text-lg md:text-xl leading-relaxed
+                       max-w-xl mt-8 mb-0 mx-auto md:mx-0
+                       text-center md:text-left
+                       animate-[fadeInUp_0.7s_0.28s_ease_both] opacity-0"
             style={{ animationFillMode: 'forwards' }}
           >
             Handcrafted baked goods and artisan candy for every occasion — from intimate family
@@ -131,29 +147,31 @@ export default function HeroSection() {
           {/* CTAs */}
           <div
             className="flex flex-col sm:flex-row gap-4 mt-10
-                       animate-[fadeInUp_0.7s_0.4s_ease_both] opacity-0"
+                       justify-center md:justify-start
+                       animate-[fadeInUp_0.7s_0.42s_ease_both] opacity-0"
             style={{ animationFillMode: 'forwards' }}
           >
+            {/* Primary — purple fill with full micro-interaction */}
             <Link
               href="/shop"
               className="btn-primary inline-flex items-center justify-center gap-3
-                         bg-brand-purple hover:bg-brand-purple-light text-white
+                         bg-brand-purple text-white
                          font-display tracking-widest text-lg uppercase
-                         px-10 py-4 rounded-sm transition-all duration-200
-                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold
-                         animate-glow-pulse"
+                         px-11 py-5 rounded-sm
+                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
             >
               Shop Now
-              <ArrowRight className="w-5 h-5" aria-hidden="true" />
+              <ArrowRight className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
             </Link>
 
+            {/* Secondary — gold outline with its own glow variant */}
             <Link
               href="/#events"
-              className="btn-primary inline-flex items-center justify-center gap-3
+              className="btn-primary btn-gold inline-flex items-center justify-center gap-3
                          border-2 border-brand-gold/60 text-brand-gold
                          hover:border-brand-gold hover:bg-brand-gold/10
                          font-display tracking-widest text-lg uppercase
-                         px-10 py-4 rounded-sm transition-all duration-200
+                         px-11 py-5 rounded-sm transition-colors
                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
             >
               Plan Your Event
@@ -163,7 +181,8 @@ export default function HeroSection() {
           {/* Social proof micro-stats */}
           <div
             className="flex flex-wrap gap-8 mt-14 pt-10 border-t border-white/10
-                       animate-[fadeInUp_0.7s_0.55s_ease_both] opacity-0"
+                       justify-center md:justify-start
+                       animate-[fadeInUp_0.7s_0.56s_ease_both] opacity-0"
             style={{ animationFillMode: 'forwards' }}
           >
             {[
@@ -172,7 +191,7 @@ export default function HeroSection() {
               { value: '5★',       label: 'Average Rating' },
               { value: 'All Hand', label: 'Made, Always' },
             ].map(({ value, label }) => (
-              <div key={label} className="flex flex-col">
+              <div key={label} className="flex flex-col items-center md:items-start">
                 <span className="font-display text-2xl text-brand-gold tracking-wide">{value}</span>
                 <span className="font-body text-xs text-brand-lavender/60 uppercase tracking-widest mt-1">
                   {label}
